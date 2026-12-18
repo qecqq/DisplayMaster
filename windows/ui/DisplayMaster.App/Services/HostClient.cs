@@ -207,7 +207,7 @@ public sealed class HostClient : IDisposable
         if (DateTime.UtcNow - _lastLaunchAttempt < TimeSpan.FromSeconds(10)) return;
         _lastLaunchAttempt = DateTime.UtcNow;
         if (Process.GetProcessesByName("DisplayMasterHost").Length > 0) return;
-        if (HostExecutable.RunTask()) return;  // installed: elevated, no UAC prompt
+        // Experimental build: launch the local host directly.  // installed: elevated, no UAC prompt
         var exe = HostExecutable.Find();
         if (exe is null) return;
         try
@@ -277,7 +277,7 @@ public static class HostExecutable
     /// <summary>Start the engine elevated (task if installed, otherwise a UAC prompt).</summary>
     public static bool LaunchElevated()
     {
-        if (RunTask()) return true;
+        // Experimental build: elevate the local host directly.
         var exe = Find();
         if (exe is null) return false;
         try
