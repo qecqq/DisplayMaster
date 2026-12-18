@@ -33,7 +33,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public IReadOnlyList<Choice<double>> Scales { get; } =
     [
-        new(1.0, Loc.S("Scale_Sharp")), new(0.75, Loc.S("Scale_Balanced")), new(0.5, Loc.S("Scale_Fast")),
+        new(1.0, Loc.S("Scale_Sharp")), new(0.0, Loc.S("Scale_FullHD")), new(0.75, Loc.S("Scale_Balanced")), new(0.5, Loc.S("Scale_Fast")),
     ];
 
     public IReadOnlyList<Choice<string>> Codecs { get; } =

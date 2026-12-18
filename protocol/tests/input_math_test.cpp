@@ -110,6 +110,13 @@ TEST(VirtualMode, EvenAndClamped) {
     EXPECT_EQ(virtual_mode_for_panel(2800, 1752, 0.5f), (Size{1400, 876}));
 }
 
+TEST(VirtualMode, FixedFullHD) {
+    EXPECT_EQ(virtual_mode_for_panel(2000, 1200, 0.0f), (Size{1920, 1080}));
+    EXPECT_EQ(virtual_mode_for_panel(1280, 800, 0.0f), (Size{1920, 1080}));
+    EXPECT_EQ(virtual_mode_for_panel(1080, 2400, 0.0f), (Size{1080, 1920}));
+    EXPECT_EQ(virtual_mode_for_panel(2000, 1200, 0.0f, 960), (Size{960, 540}));
+}
+
 TEST(Keymap, MainBlockIsIdentity) {
     EXPECT_EQ(evdev_to_set1(1).code, 0x01);   // Esc
     EXPECT_EQ(evdev_to_set1(30).code, 0x1E);  // A (position, not letter)

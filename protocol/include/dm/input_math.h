@@ -107,6 +107,12 @@ struct Size {
 // round to even (encoders need 4:2:0 chroma alignment) and clamp to encoder limits.
 inline Size virtual_mode_for_panel(uint32_t panel_w, uint32_t panel_h, float scale = 1.0f,
                                    uint32_t max_dim = 4096) {
+    // Zero selects a fixed Full HD mode, independent of panel dimensions.
+    if (scale == 0.0f) {
+        panel_w = panel_w < panel_h ? 1080 : 1920;
+        panel_h = panel_w == 1080 ? 1920 : 1080;
+        scale = 1.0f;
+    }
     if (!panel_w || !panel_h) return {1920, 1080};
     double w = panel_w * static_cast<double>(scale);
     double h = panel_h * static_cast<double>(scale);

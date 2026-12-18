@@ -418,6 +418,9 @@
   <data name="Fps_30" xml:space="preserve">
     <value>最高 30 fps（省电）</value>
   </data>
+  <data name="Scale_FullHD" xml:space="preserve">
+    <value>全高清 (1920 × 1080)</value>
+  </data>
   <data name="Scale_Sharp" xml:space="preserve">
     <value>清晰 – 设备完整分辨率</value>
   </data>

@@ -418,6 +418,9 @@
   <data name="Fps_30" xml:space="preserve">
     <value>Up to 30 fps (saves power)</value>
   </data>
+  <data name="Scale_FullHD" xml:space="preserve">
+    <value>Full HD (1920 × 1080)</value>
+  </data>
   <data name="Scale_Sharp" xml:space="preserve">
     <value>Sharp - the device's full resolution</value>
   </data>
