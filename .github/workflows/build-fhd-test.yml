@@ -1,0 +1,36 @@
+name: Build FHD Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build DisplayMaster
+        shell: powershell
+        run: |
+          .\tools\package.ps1 -SkipAndroid
+
+      - name: Upload test build
+        uses: actions/upload-artifact@v4
+        with:
+          name: DisplayMaster-FHD-Test
+          path: dist/DisplayMaster/
+          if-no-files-found: error
+          retention-days: 7
