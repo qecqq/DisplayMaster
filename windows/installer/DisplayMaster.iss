@@ -51,7 +51,7 @@ ShowLanguageDialog=yes
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl,lang\en.isl"
 Name: "de"; MessagesFile: "compiler:Languages\German.isl,lang\de.isl"
-Name: "zh_CN"; MessagesFile: "compiler:Languages\ChineseSimplified.isl,lang\zh_CN.isl"
+
 
 [Tasks]
 Name: "vdd"; Description: "{cm:TaskVdd}"; GroupDescription: "{cm:ComponentsGroup}"
